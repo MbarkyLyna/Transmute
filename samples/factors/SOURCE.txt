@@ -1,0 +1,3 @@
+Source: Rosetta Code task "Factors of an integer", COBOL, file factors-of-an-integer.cob.
+Mirror: https://github.com/acmeism/RosettaCodeData (Task/Factors-of-an-integer)
+License: GNU Free Documentation License 1.2 (Rosetta Code content). The program is included unmodified.

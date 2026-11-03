@@ -1,0 +1,3 @@
+Source: Rosetta Code task "Leap year", COBOL, file leap-year-2.cob.
+Mirror: https://github.com/acmeism/RosettaCodeData (Task/Leap-year)
+License: GNU Free Documentation License 1.2 (Rosetta Code content). The program is included unmodified.

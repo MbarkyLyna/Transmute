@@ -1,0 +1,3 @@
+model,variant,mode,sample,run,first_attempt_pass_rate,converged,iterations,tokens,wall_s,error
+nvidia/nemotron-3-ultra-550b-a55b:free,full,modular,invoice,0,1.0,1,1,13464,151.2,
+nvidia/nemotron-3-ultra-550b-a55b:free,full,modular,router,0,0.077,1,2,29482,535.1,

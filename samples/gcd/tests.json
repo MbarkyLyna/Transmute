@@ -1,0 +1,50 @@
+[
+ {
+  "name": "basic",
+  "stdin": "12\n18\n"
+ },
+ {
+  "name": "coprime",
+  "stdin": "17\n5\n"
+ },
+ {
+  "name": "multiple",
+  "stdin": "100\n10\n"
+ },
+ {
+  "name": "equal",
+  "stdin": "7\n7\n"
+ },
+ {
+  "name": "zero_first",
+  "stdin": "0\n5\n"
+ },
+ {
+  "name": "zero_second",
+  "stdin": "5\n0\n"
+ },
+ {
+  "name": "euclid_classic",
+  "stdin": "1071\n462\n"
+ },
+ {
+  "name": "ten_digits",
+  "stdin": "9999999999\n3\n"
+ },
+ {
+  "name": "input_truncated",
+  "stdin": "123456789012\n6\n"
+ },
+ {
+  "name": "a_smaller",
+  "stdin": "8\n12\n"
+ },
+ {
+  "name": "big",
+  "stdin": "1234567890\n987654321\n"
+ },
+ {
+  "name": "powers",
+  "stdin": "1024\n640\n"
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "name": "leap",
+  "stdin": "2024\n"
+ },
+ {
+  "name": "century_no",
+  "stdin": "1900\n"
+ },
+ {
+  "name": "century_yes",
+  "stdin": "2000\n"
+ },
+ {
+  "name": "plain",
+  "stdin": "2023\n"
+ },
+ {
+  "name": "lower_bound",
+  "stdin": "1601\n"
+ },
+ {
+  "name": "upper_bound",
+  "stdin": "9999\n"
+ },
+ {
+  "name": "below_range",
+  "stdin": "1600\n"
+ },
+ {
+  "name": "year_2100",
+  "stdin": "2100\n"
+ },
+ {
+  "name": "year_2400",
+  "stdin": "2400\n"
+ },
+ {
+  "name": "input_truncated",
+  "stdin": "12345\n"
+ },
+ {
+  "name": "year_1604",
+  "stdin": "1604\n"
+ },
+ {
+  "name": "year_1700",
+  "stdin": "1700\n"
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "sample": "packed",
+ "tests": 17,
+ "mutants": 18,
+ "killed": 18,
+ "score": 1.0,
+ "survivors": []
+}

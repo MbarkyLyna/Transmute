@@ -1,0 +1,5 @@
+model,variant,mode,sample,run,first_attempt_pass_rate,converged,iterations,tokens,wall_s,error
+nvidia/nemotron-3-ultra-550b-a55b:free,full,whole,gcd,0,1.0,1,1,5889,71.2,
+nvidia/nemotron-3-ultra-550b-a55b:free,full,whole,roman_decode,0,0.75,1,2,13444,79.3,
+nvidia/nemotron-3-ultra-550b-a55b:free,full,whole,factors,0,1.0,1,1,9979,112.3,
+nvidia/nemotron-3-ultra-550b-a55b:free,full,whole,leap_year,0,1.0,1,1,8151,176.2,

@@ -1,0 +1,70 @@
+[
+ {
+  "name": "positive",
+  "stdin": "123.45\n12.5\n"
+ },
+ {
+  "name": "negative",
+  "stdin": "-123.45\n12.5\n"
+ },
+ {
+  "name": "zero",
+  "stdin": "0\n0\n"
+ },
+ {
+  "name": "tiny_negative",
+  "stdin": "-0.01\n50\n"
+ },
+ {
+  "name": "rounding_negative",
+  "stdin": "-0.50\n5\n"
+ },
+ {
+  "name": "rounding_positive",
+  "stdin": "0.50\n5\n"
+ },
+ {
+  "name": "large",
+  "stdin": "99999.99\n1\n"
+ },
+ {
+  "name": "five_digits",
+  "stdin": "12345.67\n10\n"
+ },
+ {
+  "name": "code_truncates",
+  "stdin": "12345.67\n0\n"
+ },
+ {
+  "name": "accept_trunc_amount",
+  "stdin": "123456.78\n1\n"
+ },
+ {
+  "name": "rate_max",
+  "stdin": "100\n99.99\n"
+ },
+ {
+  "name": "odd_digits",
+  "stdin": "1.01\n33.33\n"
+ },
+ {
+  "name": "minus_zero",
+  "stdin": "-0\n5\n"
+ },
+ {
+  "name": "negative_zero_fee",
+  "stdin": "-0.01\n0\n"
+ },
+ {
+  "name": "rounds_to_neg_zero",
+  "stdin": "-0.04\n10\n"
+ },
+ {
+  "name": "neg_small_rate",
+  "stdin": "-5.55\n0.01\n"
+ },
+ {
+  "name": "big_fee",
+  "stdin": "99999.99\n99.99\n"
+ }
+]

@@ -1,0 +1,7 @@
+model,variant,mode,sample,run,first_attempt_pass_rate,converged,iterations,tokens,wall_s,error
+recursive/flint-v1.0:free,full,whole,ledger,0,1.0,1,1,29606,165.9,
+recursive/flint-v1.0:free,full,whole,ledger,1,0.0,1,2,51020,337.5,
+recursive/flint-v1.0:free,full,whole,ledger,2,1.0,1,1,32128,196.7,
+recursive/flint-v1.0:free,full,whole,invoice,0,1.0,1,1,25265,157.3,
+recursive/flint-v1.0:free,full,whole,invoice,1,1.0,1,1,20979,115.9,
+recursive/flint-v1.0:free,full,whole,invoice,2,1.0,1,1,24329,135.1,

@@ -1,0 +1,16 @@
+{
+ "basic": "GROSS:           59.97\nDISCOUNT:         6.00\nNET:             53.97\nVAT 19%:         10.25\nTOTAL:           64.22",
+ "half_cent_discount": "GROSS:            0.05\nDISCOUNT:         0.01\nNET:              0.04\nVAT 19%:          0.01\nTOTAL:            0.05",
+ "discount_015": "GROSS:            0.15\nDISCOUNT:         0.02\nNET:              0.13\nVAT 19%:          0.02\nTOTAL:            0.15",
+ "overflow": "ERROR: GROSS OVERFLOW",
+ "overflow_edge": "ERROR: GROSS OVERFLOW",
+ "just_below_overflow": "GROSS:    9,999,990.00\nDISCOUNT:         0.00\nNET:      9,999,990.00\nVAT 19%:  1,899,998.10\nTOTAL:    1,899,988.10",
+ "zero": "GROSS:            0.00\nDISCOUNT:         0.00\nNET:              0.00\nVAT 19%:          0.00\nTOTAL:            0.00",
+ "accept_truncates_pct": "GROSS:        8,641.92\nDISCOUNT:     1,037.03\nNET:          7,604.89\nVAT 19%:      1,444.93\nTOTAL:        9,049.82",
+ "accept_truncates_pct2": "GROSS:          999.90\nDISCOUNT:        71.99\nNET:            927.91\nVAT 19%:        176.30\nTOTAL:        1,104.21",
+ "accept_truncates_qty": "GROSS:        1,234.00\nDISCOUNT:         0.00\nNET:          1,234.00\nVAT 19%:        234.46\nTOTAL:        1,468.46",
+ "accept_truncates_price": "GROSS:       46,912.00\nDISCOUNT:         0.00\nNET:         46,912.00\nVAT 19%:      8,913.28\nTOTAL:       55,825.28",
+ "big_total": "GROSS:      999,800.01\nDISCOUNT:    49,990.00\nNET:        949,810.01\nVAT 19%:    180,463.90\nTOTAL:    1,130,273.91",
+ "tax_half_cent": "GROSS:            0.50\nDISCOUNT:         0.00\nNET:              0.50\nVAT 19%:          0.10\nTOTAL:            0.60",
+ "big_discount": "GROSS:    9,999,990.00\nDISCOUNT: 4,999,995.00\nNET:      4,999,995.00\nVAT 19%:    949,999.05\nTOTAL:    5,949,994.05"
+}

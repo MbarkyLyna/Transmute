@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmute</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b5bdb'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<style>
+  :root { --ink:#172033; --muted:#5b6678; --paper:#f3f5fb; --panel:#fff; --line:#d9deea;
+          --accent:#3b5bdb; --accent-dark:#2f49b3; --accent-soft:#e8edff;
+          --ok:#0f8a5f; --ok-soft:#e3f6ee; --bad:#c2352b; --bad-soft:#fdeceb; --warn:#a15c00; --warn-soft:#fff4e0; }
+  body { font-family:'IBM Plex Sans',system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+  .mono { font-family:'IBM Plex Mono',ui-monospace,monospace; }
+  .topbar { background:linear-gradient(180deg,#fff 0%,#f7f8fe 100%); border-bottom:1px solid var(--line); }
+  .logo { width:34px; height:34px; border-radius:9px; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:600; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; }
+  .panel > h2 { display:flex; align-items:center; gap:.5rem; font-weight:600; font-size:.82rem; padding:.55rem .8rem; border-bottom:1px solid var(--line); }
+  .badge { display:inline-grid; place-items:center; width:1.35rem; height:1.35rem; border-radius:999px; background:var(--accent-soft); color:var(--accent-dark); font-size:.72rem; font-weight:600; }
+  .btn { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:.45rem .85rem; font-weight:500; font-size:.88rem; }
+  .btn:hover { border-color:var(--accent); color:var(--accent-dark); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; display:inline-flex; align-items:center; gap:.5rem; }
+  .btn.primary:hover { background:var(--accent-dark); color:#fff; }
+  .btn:disabled { opacity:.55; cursor:not-allowed; }
+  .btn.small { padding:.15rem .55rem; font-size:.75rem; font-weight:500; }
+  select { border:1px solid var(--line); border-radius:8px; padding:.4rem .6rem; background:#fff; font-size:.88rem; }
+  label.field { display:flex; flex-direction:column; gap:.2rem; font-size:.72rem; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .chip { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .6rem; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:.75rem; }
+  .chip.warn { background:var(--warn-soft); border-color:#f0cf9a; color:var(--warn); }
+  .chip.ok { background:var(--ok-soft); border-color:#b9e3d1; color:var(--ok); }
+  .dot { width:.5rem; height:.5rem; border-radius:99px; background:currentColor; }
+  .steps { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.8rem; color:var(--muted); }
+  .steps li { display:flex; align-items:center; gap:.4rem; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:.7rem .8rem; background:#fff; }
+  .pill { font-size:.74rem; padding:.1rem .55rem; border-radius:999px; background:#eef0f6; color:var(--muted); }
+  .pill.ok { background:var(--ok-soft); color:var(--ok); } .pill.bad { background:var(--bad-soft); color:var(--bad); }
+  .bar { height:8px; background:#e6e9f2; border-radius:4px; overflow:hidden; }
+  .bar > i { display:block; height:100%; width:0; background:var(--accent); }
+  .bar > i.ok { background:var(--ok); } .bar > i.part { background:var(--warn); }
+  .verdict { display:inline-block; font-weight:600; letter-spacing:.02em; padding:.3rem .8rem; border-radius:8px; }
+  .verdict.ok { background:var(--ok-soft); color:var(--ok); } .verdict.bad { background:var(--bad-soft); color:var(--bad); }
+  .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:.6rem; margin-top:.7rem; }
+  .metrics div { background:#f7f8fc; border-radius:8px; padding:.45rem .6rem; }
+  .metrics dt { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  .metrics dd { font-weight:600; font-size:.95rem; }
+  pre.diff { font-size:.72rem; white-space:pre-wrap; background:#f6f8fa; padding:.5rem; border-radius:6px; max-height:12rem; overflow:auto; }
+  table.units { width:100%; font-size:.74rem; margin-top:.7rem; border-collapse:collapse; }
+  table.units th { text-align:left; color:var(--muted); font-weight:600; padding:.25rem .3rem; border-bottom:1px solid var(--line); }
+  table.units td { padding:.25rem .3rem; border-bottom:1px solid #eef0f6; vertical-align:top; }
+  .legend span { display:inline-flex; align-items:center; gap:.3rem; margin-right:.8rem; font-size:.72rem; color:var(--muted); }
+  .legend i { width:.65rem; height:.65rem; display:inline-block; border-radius:3px; }
+  .empty { color:var(--muted); font-size:.85rem; padding:.2rem 0; }
+  .spin { width:.9rem; height:.9rem; border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%; display:none; }
+  .running .spin { display:inline-block; animation:spin 0.8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce) { .running .spin { animation:none; } }
+  @media (prefers-reduced-motion:no-preference){ .bar > i { transition:width .4s; } }
+</style>
+</head>
+<body class="min-h-screen">
+<header class="topbar px-4 py-3">
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="logo">T</div>
+    <div><h1 class="text-lg font-semibold leading-tight">Transmute</h1><p class="text-sm" style="color:var(--muted)">Legacy COBOL in, equivalent Python out, with evidence.</p></div>
+    <div id="chips" class="ml-auto flex flex-wrap gap-2"></div>
+  </div>
+</header>
+
+<div id="banner" class="hidden px-4 py-2 text-sm flex items-center gap-3" style="background:var(--bad-soft);color:var(--bad);border-bottom:1px solid #f1c4c0">
+  <span id="bannertext"></span><button class="btn small ml-auto" id="bannerclose">Dismiss</button>
+</div>
+
+<main class="p-3 space-y-3">
+  <section class="panel p-3">
+    <ol class="steps mb-3">
+      <li><span class="badge">1</span>Choose a program</li>
+      <li><span class="badge">2</span>Analyze its dependency graph</li>
+      <li><span class="badge">3</span>Migrate: the model translates, GnuCOBOL checks, failures are repaired</li>
+    </ol>
+    <div class="flex flex-wrap items-end gap-3">
+      <label class="field">Program<select id="sample"></select></label>
+      <label class="field">Strategy
+        <select id="mode" title="Whole program: one request. Dependency order: one request per unit of the call graph, callees first.">
+          <option value="">Default</option><option value="whole">Whole program</option><option value="modular">Dependency order</option>
+        </select>
+      </label>
+      <button id="analyze" class="btn">Analyze</button>
+      <button id="run" class="btn primary"><span class="spin"></span><span id="runlabel">Migrate and verify</span></button>
+      <p id="meta" class="text-sm ml-auto" style="color:var(--muted)"></p>
+    </div>
+  </section>
+
+  <div class="grid gap-3 lg:grid-cols-2">
+    <section class="panel"><h2><span class="badge">A</span>COBOL source</h2><div id="src" style="height:360px"></div></section>
+    <section class="panel">
+      <h2><span class="badge">B</span><span id="pytitle">Python translation</span>
+        <span class="ml-auto flex gap-2"><button id="copy" class="btn small">Copy</button><button id="download" class="btn small">Download .py</button></span></h2>
+      <div id="out" style="height:360px"></div>
+    </section>
+    <section class="panel"><h2><span class="badge">C</span>Dependency graph</h2>
+      <div class="legend px-3 pt-2">
+        <span><i style="background:#172033"></i>paragraph</span><span><i style="background:#8a94a6"></i>data</span>
+        <span><i style="background:#0f8a5f"></i>file</span><span><i style="background:#c2352b"></i>unreachable</span>
+        <span>solid arrow: PERFORM</span><span>dotted: GO TO</span>
+      </div>
+      <div id="cy" style="height:318px"></div></section>
+    <section class="panel"><h2><span class="badge">D</span>Verification</h2>
+      <div id="attempts" class="p-3 space-y-3 text-sm"><p class="empty">Press <b>Migrate and verify</b> to see each attempt, its pass rate, and any failing test with the exact output difference.</p></div>
+      <div id="report" class="hidden border-t p-3 text-sm" style="border-color:var(--line)"></div>
+    </section>
+  </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

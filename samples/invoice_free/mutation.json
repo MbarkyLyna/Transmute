@@ -1,0 +1,14 @@
+{
+ "sample": "invoice_free",
+ "tests": 14,
+ "mutants": 37,
+ "killed": 32,
+ "score": 0.865,
+ "survivors": [
+  "L23 [w[\"GROSS\"] = store(w[\"QTY\"] * w[\"PRICE\"], 7, 2, size_error=True)]  digits decs+1",
+  "L27 [w[\"NET\"] = store(w[\"GROSS\"] - w[\"DISC\"], 7, 2)]  digits decs+1",
+  "L27 [w[\"NET\"] = store(w[\"GROSS\"] - w[\"DISC\"], 7, 2)]  store() bypassed (no truncation/rounding)",
+  "L29 [w[\"TOTAL\"] = store(w[\"NET\"] + w[\"TAX\"], 7, 2)]  digits decs+1",
+  "L29 [w[\"TOTAL\"] = store(w[\"NET\"] + w[\"TAX\"], 7, 2)]  store() bypassed (no truncation/rounding)"
+ ]
+}

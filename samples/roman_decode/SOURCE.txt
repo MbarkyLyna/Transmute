@@ -1,0 +1,3 @@
+Source: Rosetta Code task "Roman numerals/Decode", COBOL, file roman-numerals-decode.cob.
+Mirror: https://github.com/acmeism/RosettaCodeData (Task/Roman-numerals-Decode)
+License: GNU Free Documentation License 1.2 (Rosetta Code content). The program is included unmodified.

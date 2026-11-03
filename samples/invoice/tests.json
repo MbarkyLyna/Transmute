@@ -1,0 +1,58 @@
+[
+ {
+  "name": "basic",
+  "stdin": "3\n19.99\n10\n"
+ },
+ {
+  "name": "half_cent_discount",
+  "stdin": "1\n0.05\n10\n"
+ },
+ {
+  "name": "discount_015",
+  "stdin": "1\n0.15\n10\n"
+ },
+ {
+  "name": "overflow",
+  "stdin": "9999\n99999.99\n0\n"
+ },
+ {
+  "name": "overflow_edge",
+  "stdin": "101\n99999.99\n0\n"
+ },
+ {
+  "name": "just_below_overflow",
+  "stdin": "100\n99999.99\n0\n"
+ },
+ {
+  "name": "zero",
+  "stdin": "0\n0\n0\n"
+ },
+ {
+  "name": "accept_truncates_pct",
+  "stdin": "7\n1234.56\n12.5\n"
+ },
+ {
+  "name": "accept_truncates_pct2",
+  "stdin": "10\n99.99\n7.25\n"
+ },
+ {
+  "name": "accept_truncates_qty",
+  "stdin": "12345\n1\n0\n"
+ },
+ {
+  "name": "accept_truncates_price",
+  "stdin": "2\n123456.789\n0\n"
+ },
+ {
+  "name": "big_total",
+  "stdin": "9999\n99.99\n5\n"
+ },
+ {
+  "name": "tax_half_cent",
+  "stdin": "1\n0.50\n0\n"
+ },
+ {
+  "name": "big_discount",
+  "stdin": "100\n99999.99\n50\n"
+ }
+]

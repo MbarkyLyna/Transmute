@@ -1,0 +1,74 @@
+[
+ {
+  "name": "regular_grade_a",
+  "stdin": "A\n40\n20.00\n"
+ },
+ {
+  "name": "overtime_grade_a",
+  "stdin": "A\n45.5\n20.00\n"
+ },
+ {
+  "name": "overtime_half_cent",
+  "stdin": "B\n41.1\n10.01\n"
+ },
+ {
+  "name": "exactly_40",
+  "stdin": "C\n40.0\n12.34\n"
+ },
+ {
+  "name": "just_over_40",
+  "stdin": "D\n40.1\n100.00\n"
+ },
+ {
+  "name": "grade_e_other",
+  "stdin": "E\n30\n10.00\n"
+ },
+ {
+  "name": "grade_lower_a",
+  "stdin": "a\n30\n10.00\n"
+ },
+ {
+  "name": "grade_blank",
+  "stdin": "\n30\n10.00\n"
+ },
+ {
+  "name": "grade_b_edge",
+  "stdin": "B\n35\n11.11\n"
+ },
+ {
+  "name": "grade_d_edge",
+  "stdin": "D\n35\n11.11\n"
+ },
+ {
+  "name": "negative_net",
+  "stdin": "C\n10\n5.00\n"
+ },
+ {
+  "name": "negative_rounding",
+  "stdin": "E\n20\n7.77\n"
+ },
+ {
+  "name": "neg_zero_adj",
+  "stdin": "E\n39.9\n10.02\n"
+ },
+ {
+  "name": "zero_hours",
+  "stdin": "A\n0\n0\n"
+ },
+ {
+  "name": "accept_trunc_hours",
+  "stdin": "A\n999.9\n1.00\n"
+ },
+ {
+  "name": "accept_trunc_rate",
+  "stdin": "A\n10\n123.456\n"
+ },
+ {
+  "name": "max_overtime",
+  "stdin": "B\n999\n999.99\n"
+ },
+ {
+  "name": "net_exactly_zero",
+  "stdin": "E\n40\n10.00\n"
+ }
+]

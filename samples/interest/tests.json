@@ -1,0 +1,58 @@
+[
+ {
+  "name": "zero_years",
+  "stdin": "1000\n5\n0\n"
+ },
+ {
+  "name": "one_year",
+  "stdin": "1000\n5\n1\n"
+ },
+ {
+  "name": "three_years",
+  "stdin": "1000\n5\n3\n"
+ },
+ {
+  "name": "zero_rate",
+  "stdin": "1000\n0\n5\n"
+ },
+ {
+  "name": "half_cent",
+  "stdin": "0.10\n5\n1\n"
+ },
+ {
+  "name": "rounding_chain",
+  "stdin": "99.99\n2.5\n5\n"
+ },
+ {
+  "name": "overflow_year2",
+  "stdin": "500000\n50\n3\n"
+ },
+ {
+  "name": "overflow_year1",
+  "stdin": "999999.99\n10\n1\n"
+ },
+ {
+  "name": "just_no_overflow",
+  "stdin": "500000\n99.99\n1\n"
+ },
+ {
+  "name": "accept_trunc_principal",
+  "stdin": "1234567.89\n5\n1\n"
+ },
+ {
+  "name": "accept_trunc_rate",
+  "stdin": "1000\n5.555\n2\n"
+ },
+ {
+  "name": "years_trunc_100",
+  "stdin": "10\n1\n100\n"
+ },
+ {
+  "name": "max_years_99",
+  "stdin": "1\n0\n99\n"
+ },
+ {
+  "name": "small_principal",
+  "stdin": "0.01\n99\n3\n"
+ }
+]

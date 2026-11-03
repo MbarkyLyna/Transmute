@@ -1,0 +1,20 @@
+{
+ "regular_grade_a": "NET: +0000900.00\nADJ: +0000013.50\nABS:       900.00\nSTATUS: OK",
+ "overtime_grade_a": "NET: +0001065.00\nADJ: +0000015.98\nABS:     1,065.00\nSTATUS: OK",
+ "overtime_half_cent": "NET: +0000167.17\nADJ: +0000002.51\nABS:       167.17\nSTATUS: OK",
+ "exactly_40": "NET: +0000243.85\nADJ: +0000003.66\nABS:       243.85\nSTATUS: OK",
+ "just_over_40": "NET: +0003765.25\nADJ: +0000056.48\nABS:     3,765.25\nSTATUS: OK",
+ "grade_e_other": "NET: -0000100.00\nADJ: -0000001.50\nABS:       100.00\nSTATUS: NEGATIVE",
+ "grade_lower_a": "NET: -0000100.00\nADJ: -0000001.50\nABS:       100.00\nSTATUS: NEGATIVE",
+ "grade_blank": "NET: -0000100.00\nADJ: -0000001.50\nABS:       100.00\nSTATUS: NEGATIVE",
+ "grade_b_edge": "NET: +0000139.10\nADJ: +0000002.09\nABS:       139.10\nSTATUS: OK",
+ "grade_d_edge": "NET: +0000139.10\nADJ: +0000002.09\nABS:       139.10\nSTATUS: OK",
+ "negative_net": "NET: -0000199.75\nADJ: -0000003.00\nABS:       199.75\nSTATUS: NEGATIVE",
+ "negative_rounding": "NET: -0000244.60\nADJ: -0000003.67\nABS:       244.60\nSTATUS: NEGATIVE",
+ "neg_zero_adj": "NET: -0000000.21\nADJ: +0000000.00\nABS:         0.21\nSTATUS: NEGATIVE",
+ "zero_hours": "NET: +0000100.00\nADJ: +0000001.50\nABS:       100.00\nSTATUS: OK",
+ "accept_trunc_hours": "NET: +0001578.50\nADJ: +0000023.68\nABS:     1,578.50\nSTATUS: OK",
+ "accept_trunc_rate": "NET: +0001334.00\nADJ: +0000020.01\nABS:     1,334.00\nSTATUS: OK",
+ "max_overtime": "NET: +1478102.40\nADJ: +0022171.54\nABS: 1,478,102.40\nSTATUS: OK",
+ "net_exactly_zero": "NET: +0000000.00\nADJ: +0000000.00\nABS:         0.00\nSTATUS: OK"
+}

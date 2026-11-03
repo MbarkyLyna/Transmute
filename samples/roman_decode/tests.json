@@ -1,0 +1,50 @@
+[
+ {
+  "name": "one",
+  "stdin": "MCMXC\n\n"
+ },
+ {
+  "name": "three_lines",
+  "stdin": "MMVIII\nXIV\nIX\n\n"
+ },
+ {
+  "name": "subtractive",
+  "stdin": "CDXLIV\n\n"
+ },
+ {
+  "name": "max",
+  "stdin": "MMMCMXCIX\n\n"
+ },
+ {
+  "name": "invalid_letters",
+  "stdin": "ABC\n\n"
+ },
+ {
+  "name": "iix",
+  "stdin": "IIX\n\n"
+ },
+ {
+  "name": "lowercase",
+  "stdin": "xiv\n\n"
+ },
+ {
+  "name": "single",
+  "stdin": "I\n\n"
+ },
+ {
+  "name": "mixed_valid_invalid",
+  "stdin": "XIV\nQ\nVI\n\n"
+ },
+ {
+  "name": "long_valid",
+  "stdin": "MMMDCCCLXXXVIII\n\n"
+ },
+ {
+  "name": "repeat",
+  "stdin": "III\nIII\n\n"
+ },
+ {
+  "name": "empty_first",
+  "stdin": "\n"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "name": "twelve",
+  "stdin": "12\n"
+ },
+ {
+  "name": "prime",
+  "stdin": "97\n"
+ },
+ {
+  "name": "one",
+  "stdin": "1\n"
+ },
+ {
+  "name": "two",
+  "stdin": "2\n"
+ },
+ {
+  "name": "hundred",
+  "stdin": "100\n"
+ },
+ {
+  "name": "perfect",
+  "stdin": "28\n"
+ },
+ {
+  "name": "many",
+  "stdin": "360\n"
+ },
+ {
+  "name": "thousand",
+  "stdin": "1000\n"
+ },
+ {
+  "name": "seven",
+  "stdin": "7\n"
+ },
+ {
+  "name": "large",
+  "stdin": "99991\n"
+ },
+ {
+  "name": "square",
+  "stdin": "144\n"
+ }
+]

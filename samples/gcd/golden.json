@@ -1,0 +1,14 @@
+{
+ "basic": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000006",
+ "coprime": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000001",
+ "multiple": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000010",
+ "equal": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000007",
+ "zero_first": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000005",
+ "zero_second": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000005",
+ "euclid_classic": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000021",
+ "ten_digits": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000003",
+ "input_truncated": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000006",
+ "a_smaller": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000004",
+ "big": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000009",
+ "powers": "Enter first number, max 10 digits.\nEnter second number, max 10 digits.\nThe gcd is 0000000128"
+}

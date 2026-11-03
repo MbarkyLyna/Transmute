@@ -1,0 +1,62 @@
+[
+ {
+  "name": "no_data",
+  "stdin": "0\n"
+ },
+ {
+  "name": "one",
+  "stdin": "1\n42.50\n"
+ },
+ {
+  "name": "three",
+  "stdin": "3\n10.10\n20.20\n5\n"
+ },
+ {
+  "name": "ten",
+  "stdin": "10\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10.55\n"
+ },
+ {
+  "name": "capped_at_10",
+  "stdin": "11\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n"
+ },
+ {
+  "name": "n_trunc_100",
+  "stdin": "100\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n"
+ },
+ {
+  "name": "remainder",
+  "stdin": "3\n10.00\n0\n0\n"
+ },
+ {
+  "name": "max_first",
+  "stdin": "3\n99.99\n5\n7\n"
+ },
+ {
+  "name": "max_last",
+  "stdin": "3\n1\n2\n99.99\n"
+ },
+ {
+  "name": "max_tie",
+  "stdin": "2\n5.50\n5.50\n"
+ },
+ {
+  "name": "all_zero",
+  "stdin": "4\n0\n0\n0\n0\n"
+ },
+ {
+  "name": "avg_half_cent",
+  "stdin": "2\n0.01\n0.02\n"
+ },
+ {
+  "name": "accept_trunc_item",
+  "stdin": "2\n123456.789\n1\n"
+ },
+ {
+  "name": "big_sum",
+  "stdin": "10\n99999.99\n99999.99\n99999.99\n99999.99\n99999.99\n99999.99\n99999.99\n99999.99\n99999.99\n99999.99\n"
+ },
+ {
+  "name": "divide_by_7",
+  "stdin": "7\n1\n1\n1\n1\n1\n1\n2.34\n"
+ }
+]

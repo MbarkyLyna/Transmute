@@ -1,0 +1,54 @@
+[
+ {
+  "name": "add_sub",
+  "stdin": "A\n100\nS\n30.5\nE\n"
+ },
+ {
+  "name": "only_exit",
+  "stdin": "E\n"
+ },
+ {
+  "name": "bad_commands",
+  "stdin": "X\nx\n\nE\n"
+ },
+ {
+  "name": "lowercase_a",
+  "stdin": "a\n5\nE\n"
+ },
+ {
+  "name": "fall_through_sub",
+  "stdin": "S\n10\nE\n"
+ },
+ {
+  "name": "negative_total",
+  "stdin": "S\n5.55\nS\n9999.99\nE\n"
+ },
+ {
+  "name": "overflow_add",
+  "stdin": "A\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nE\n"
+ },
+ {
+  "name": "just_below_overflow",
+  "stdin": "A\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nA\n9999.99\nE\n"
+ },
+ {
+  "name": "overflow_sub",
+  "stdin": "S\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nS\n9999.99\nE\n"
+ },
+ {
+  "name": "accept_trunc_amount",
+  "stdin": "A\n12345.67\nE\n"
+ },
+ {
+  "name": "count_wraps",
+  "stdin": "X\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nX\nE\n"
+ },
+ {
+  "name": "many_ops",
+  "stdin": "A\n1.11\nA\n2.22\nS\n0.33\nA\n0.01\nE\n"
+ },
+ {
+  "name": "sub_then_add",
+  "stdin": "S\n10\nA\n3\nE\n"
+ }
+]

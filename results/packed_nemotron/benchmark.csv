@@ -1,0 +1,2 @@
+model,variant,mode,sample,run,first_attempt_pass_rate,converged,iterations,tokens,wall_s,error
+nvidia/nemotron-3-ultra-550b-a55b:free,full,whole,packed,0,1.0,1,1,15608,270.4,

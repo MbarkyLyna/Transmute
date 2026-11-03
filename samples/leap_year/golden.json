@@ -1,0 +1,14 @@
+{
+ "leap": "Enter calendar year (1601 thru 9999): Year 2024 is a leap year",
+ "century_no": "Enter calendar year (1601 thru 9999): Year 1900 is NOT a leap year",
+ "century_yes": "Enter calendar year (1601 thru 9999): Year 2000 is a leap year",
+ "plain": "Enter calendar year (1601 thru 9999): Year 2023 is NOT a leap year",
+ "lower_bound": "Enter calendar year (1601 thru 9999): Year 1601 is NOT a leap year",
+ "upper_bound": "Enter calendar year (1601 thru 9999): Year 9999 is NOT a leap year",
+ "below_range": "Enter calendar year (1601 thru 9999): Input date is not within range",
+ "year_2100": "Enter calendar year (1601 thru 9999): Year 2100 is NOT a leap year",
+ "year_2400": "Enter calendar year (1601 thru 9999): Year 2400 is a leap year",
+ "input_truncated": "Enter calendar year (1601 thru 9999): Input date is not within range",
+ "year_1604": "Enter calendar year (1601 thru 9999): Year 1604 is a leap year",
+ "year_1700": "Enter calendar year (1601 thru 9999): Year 1700 is NOT a leap year"
+}

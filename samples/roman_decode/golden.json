@@ -1,0 +1,14 @@
+{
+ "one": "----------\nroman=MCMXC\narabic= 1990",
+ "three_lines": "----------\nroman=MMVIII\narabic= 2008\n----------\nroman=XIV\narabic=   14\n----------\nroman=IX\narabic=    9",
+ "subtractive": "----------\nroman=CDXLIV\narabic=  444",
+ "max": "----------\nroman=MMMCMXCIX\narabic= 3999",
+ "invalid_letters": "----------\nroman=ABC\narabic=    0\ninvalid/incomplete roman numeral at pos 01 found A",
+ "iix": "----------\nroman=IIX\narabic=   10",
+ "lowercase": "----------\nroman=xiv\narabic=    0\ninvalid/incomplete roman numeral at pos 01 found x",
+ "single": "----------\nroman=I\narabic=    1",
+ "mixed_valid_invalid": "----------\nroman=XIV\narabic=   14\n----------\nroman=Q\narabic=    0\ninvalid/incomplete roman numeral at pos 01 found Q\n----------\nroman=VI\narabic=    6",
+ "long_valid": "----------\nroman=MMMDCCCLXXXVIII\narabic= 3888",
+ "repeat": "----------\nroman=III\narabic=    3\n----------\nroman=III\narabic=    3",
+ "empty_first": ""
+}
