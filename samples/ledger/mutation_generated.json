@@ -1,0 +1,19 @@
+{
+ "sample": "ledger",
+ "suite": "hand+generated",
+ "tests": 16,
+ "mutants": 23,
+ "killed": 14,
+ "score": 0.609,
+ "survivors": [
+  "L16 [rec = w[\"TRANS\"].read(14)]  literal 14 + 1",
+  "L25 [w[\"NREAD\"] = store(w[\"NREAD\"] + 1, 3, 0)]  digits decs+1",
+  "L25 [w[\"NREAD\"] = store(w[\"NREAD\"] + 1, 3, 0)]  store() bypassed (no truncation/rounding)",
+  "L27 [w[\"BAL\"] = store(w[\"BAL\"] + amt, 6, 2, signed=True)]  digits decs+1",
+  "L27 [w[\"BAL\"] = store(w[\"BAL\"] + amt, 6, 2, signed=True)]  store() bypassed (no truncation/rounding)",
+  "L30 [w[\"BAL\"] = store(w[\"BAL\"] - amt, 6, 2, signed=True)]  digits decs+1",
+  "L30 [w[\"BAL\"] = store(w[\"BAL\"] - amt, 6, 2, signed=True)]  store() bypassed (no truncation/rounding)",
+  "L33 [w[\"NERR\"] = store(w[\"NERR\"] + 1, 3, 0)]  digits decs+1",
+  "L33 [w[\"NERR\"] = store(w[\"NERR\"] + 1, 3, 0)]  store() bypassed (no truncation/rounding)"
+ ]
+}

@@ -1,7 +1,8 @@
-# Transmute: an agent that migrates legacy code and proves the result is equivalent
+# Transmute: LLM-assisted legacy code migration with differential verification
 
-> Demo project for EY PFE topic **IA & Data 01**: "Développement d'un agent de conversion Gen IA".
-> Open-source LLMs, free and open-source tooling, hosted on Hugging Face Spaces.
+> Open-weight LLMs, free and open-source tooling. Scoped from a Gen-AI code-conversion PFE topic but standalone.
+> Terminology: this is a verification-guided translation loop (translate, run both, feed back differences), not an
+> autonomous multi-tool agent. The loop is deliberately simple so every verdict is auditable.
 
 ## 1. The problem
 
@@ -47,8 +48,8 @@ flowchart LR
 |---|---|
 | Backend | Python 3.12, FastAPI, Pydantic v2, httpx, NetworkX |
 | Agent | explicit state machine (steps are pure functions of a state, easy to port to LangGraph) |
-| LLM access | any OpenAI-compatible endpoint: Hugging Face Inference Providers, Ollama, llama.cpp, vLLM |
-| Models | Qwen3-Coder family, Qwen3.6-27B (open weights); choose in `.env` |
+| LLM access | any OpenAI-compatible endpoint: Ollama (default), llama.cpp, vLLM, OpenRouter free models. HF Inference Providers is no longer free |
+| Models | open weights served locally by Ollama (default `qwen2.5-coder:7b`, free); any OpenAI-compatible endpoint works |
 | Verification | GnuCOBOL (`cobc`) for ground truth, subprocess sandbox with timeout and resource limits |
 | Tools protocol | optional MCP server (`mcp` SDK) exposing analyze and verify as tools |
 | Frontend | no build step: Tailwind (CDN), Cytoscape.js, Monaco editor |
@@ -94,16 +95,18 @@ transmute/
 ## 8. Security
 
 Generated code is executed. The Space runs with `ALLOW_CUSTOM=0` (bundled samples only), subprocess timeouts,
-memory limits and an isolated working directory. Do not enable custom sources on a public deployment
+memory limits, an isolated working directory and an audit-hook jail (no network, no subprocess, no file access outside the temp dir; see `tests/test_sandbox.py`). Do not enable custom sources on a public deployment
 without stronger isolation.
 
 ## 9. Limitations (stated honestly)
 
 - The COBOL analyzer is a lightweight parser for the common subset (paragraphs, `PERFORM`, `CALL`, `COPY`,
   `PIC` clauses), not a full grammar. A tree-sitter or ProLeap backend is the next step for production code.
-- Equivalence is established on the test inputs, not proven formally.
+- Equivalence is established on the test inputs, not proven formally. Tests are hand-written plus oracle-validated generated inputs (`analysis/testgen.py`).
 - Mock LLM mode exists only for tests and offline UI checks, and it is labeled as such in the UI.
 - Only the COBOL to Python adapter is implemented.
+- Real-program coverage is still zero: all 31 CardDemo programs are blocked (CICS, VSAM, external CALL, binary COMP, REDEFINES). The next milestone is one real batch program verified end to end.
+- LLM pass rates are produced by `scripts/run_evidence.sh` and are only claimed once `results/*/benchmark.md` is committed.
 
 ## 10. Deployment
 

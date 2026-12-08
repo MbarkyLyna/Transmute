@@ -1,0 +1,13 @@
+{
+ "sample": "router",
+ "suite": "hand+generated",
+ "tests": 35,
+ "mutants": 29,
+ "killed": 26,
+ "score": 0.897,
+ "survivors": [
+  "L15 [w[\"COUNT\"] = store(w[\"COUNT\"] + 1, 2, 0)]  digits decs+1",
+  "L29 [w[\"TOTAL\"] = store(w[\"TOTAL\"] + w[\"AMT\"], 5, 2, size_error=True, signe]  digits decs+1",
+  "L38 [w[\"TOTAL\"] = store(w[\"TOTAL\"] - w[\"AMT\"], 5, 2, size_error=True, signe]  digits decs+1"
+ ]
+}

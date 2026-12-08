@@ -21,4 +21,14 @@ def load_sample(sample_id: str) -> dict:
         "tests": json.loads((d / "tests.json").read_text()),
         "golden": json.loads(golden.read_text()) if golden.exists() else None,
         "copybooks": {c.stem.upper(): c.read_text() for c in d.glob("*.cpy")},
+        "tests_generated": json.loads((d / "tests_generated.json").read_text()) if (d / "tests_generated.json").exists() else [],
+        "golden_generated": json.loads((d / "golden_generated.json").read_text()) if (d / "golden_generated.json").exists() else {},
     }
+
+
+def with_generated(sample: dict) -> dict:
+    """Hand-written tests + oracle-validated generated tests (names never collide: generated ones are gen_NNN)."""
+    out = dict(sample)
+    out["tests"] = sample["tests"] + sample["tests_generated"]
+    out["golden"] = {**(sample["golden"] or {}), **sample["golden_generated"]} if sample["golden"] is not None else None
+    return out

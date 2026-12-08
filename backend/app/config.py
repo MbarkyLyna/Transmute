@@ -16,9 +16,9 @@ def _bool(name: str, default: str) -> bool:
 @dataclass(frozen=True)
 class Settings:
     llm_mode: str = os.getenv("LLM_MODE", "mock")  # mock | openai
-    llm_base_url: str = os.getenv("LLM_BASE_URL", "https://router.huggingface.co/v1")
+    llm_base_url: str = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
-    llm_model: str = os.getenv("LLM_MODEL", "Qwen/Qwen3-Coder-30B-A3B-Instruct")
+    llm_model: str = os.getenv("LLM_MODEL", "qwen2.5-coder:7b")
     llm_max_tokens: int = int(os.getenv("LLM_MAX_TOKENS", "12000"))
     translation_mode: str = os.getenv("TRANSLATION_MODE", "whole")  # whole | modular
     llm_timeout: float = float(os.getenv("LLM_TIMEOUT", "180"))

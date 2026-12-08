@@ -180,6 +180,12 @@ def accept_str(line: str, n: int) -> str:
     return line.rstrip("\r\n")[:n].ljust(n)
 
 
+def read_line() -> str:
+    """Next stdin line, or '' at end of input (an ACCEPT with no input leaves the field at zero/spaces)."""
+    import sys
+    return sys.stdin.readline()
+
+
 def display_num(value, ints: int, decs: int, signed: bool = False) -> str:
     """DISPLAY of a numeric field: zero padded, decimal point shown, leading '+'/'-' if signed."""
     v = D(value)

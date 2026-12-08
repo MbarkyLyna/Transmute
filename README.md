@@ -119,6 +119,30 @@ To add another source and target pair, subclass the adapter interface in backend
 
 The Dockerfile builds a Docker Space for Hugging Face on port 7860. Set the model variables as secrets and keep ALLOW_CUSTOM at 0.
 
+## Generated tests
+
+`python scripts/gen_tests.py [ids]` derives inputs from the program's ACCEPT targets and PICs (boundaries, overflow, rounding
+edges, negatives, blank/non-numeric, the literals the program compares against), runs candidates on real GnuCOBOL, drops crashes,
+hangs and duplicates, and keeps a candidate only if it makes the program print an output line shape nobody else produced.
+`python scripts/equivalence_check.py <ids>` then fuzzes every mutation survivor against the reference and adds any distinguishing
+input as a new oracle-validated test. File-driven programs (ledger) are skipped. This is fuzzing guided by output novelty,
+not symbolic execution, and it shares its value pools with the survivor fuzz, so "no divergence" is evidence, not proof.
+
+## Sandbox
+
+Generated code runs in a subprocess with rlimits and a PEP 578 audit-hook jail: no sockets, no process creation, no ctypes,
+no file access outside its temp dir. `tests/test_sandbox.py` attacks it. It is defence in depth, not a hardened boundary:
+for public deployment run the container without network egress to anything but your LLM endpoint and keep `ALLOW_CUSTOM=0`.
+
+## Test-suite quality (mutation testing)
+
+`python scripts/mutation_test.py <ids>` applies one small fault at a time (drop ROUNDED, drop ON SIZE ERROR, flip `>`, change digit
+counts, bypass `store()`/`accept()`) to each sample's hand-written `reference.py` and checks that a test fails.
+Raw scores: invoice 86%, invoice_free 86%, payroll 71%, tablestats 57%, interest 89%, router 90%, packed 100%, ledger 61%.
+Every survivor was reviewed by hand and then fuzzed (`scripts/equivalence_check.py`, results in `samples/*/survivors.json`). All remaining ones behave as equivalent mutants (storing an already two-decimal value with a third decimal,
+a PIC wider than any reachable value, slicing a record wider than needed). Real gaps found and closed by adding tests include
+`net == 0`, a deposit after a negative balance, 100+ records, and large fees and discounts. Results: `samples/<id>/mutation.json`.
+
 ## Attribution
 
 Rosetta Code programs are available under the GNU Free Documentation License 1.2. Their origin is recorded in the SOURCE file of each sample.

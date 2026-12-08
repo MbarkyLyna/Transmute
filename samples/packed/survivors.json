@@ -1,0 +1,8 @@
+{
+ "sample": "packed",
+ "fuzz_inputs": 100,
+ "diverged": [],
+ "likely_equivalent": [],
+ "reference_bugs": [],
+ "tests_added": 0
+}

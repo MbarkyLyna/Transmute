@@ -1,0 +1,25 @@
+{
+ "sample": "payroll",
+ "fuzz_inputs": 120,
+ "diverged": [],
+ "likely_equivalent": [
+  "L17 [if w[\"HOURS\"] > 40:]  > -> >=",
+  "L18 [w[\"BASE\"] = store(40 * w[\"RATE\"], 7, 2, signed=True)]  signed=True -> False",
+  "L18 [w[\"BASE\"] = store(40 * w[\"RATE\"], 7, 2, signed=True)]  digits ints-1",
+  "L18 [w[\"BASE\"] = store(40 * w[\"RATE\"], 7, 2, signed=True)]  digits decs+1",
+  "L18 [w[\"BASE\"] = store(40 * w[\"RATE\"], 7, 2, signed=True)]  digits decs-1",
+  "L18 [w[\"BASE\"] = store(40 * w[\"RATE\"], 7, 2, signed=True)]  store() bypassed (no truncation/rounding)",
+  "L19 [w[\"OT\"] = store((w[\"HOURS\"] - 40) * w[\"RATE\"] * D(\"1.5\"), 7, 2, rounde]  signed=True -> False",
+  "L21 [w[\"BASE\"] = store(w[\"HOURS\"] * w[\"RATE\"], 7, 2, signed=True)]  signed=True -> False",
+  "L21 [w[\"BASE\"] = store(w[\"HOURS\"] * w[\"RATE\"], 7, 2, signed=True)]  digits ints-1",
+  "L30 [w[\"BONUS\"] = store(bonus, 5, 2, signed=True)]  signed=True -> False",
+  "L30 [w[\"BONUS\"] = store(bonus, 5, 2, signed=True)]  digits ints-1",
+  "L30 [w[\"BONUS\"] = store(bonus, 5, 2, signed=True)]  digits decs+1",
+  "L30 [w[\"BONUS\"] = store(bonus, 5, 2, signed=True)]  store() bypassed (no truncation/rounding)",
+  "L31 [w[\"NET\"] = store(w[\"BASE\"] + w[\"OT\"] + w[\"BONUS\"] - D(\"400.00\"), 7, 2,]  digits decs+1",
+  "L31 [w[\"NET\"] = store(w[\"BASE\"] + w[\"OT\"] + w[\"BONUS\"] - D(\"400.00\"), 7, 2,]  store() bypassed (no truncation/rounding)",
+  "L32 [w[\"ADJ\"] = store(w[\"NET\"] * D(\"0.015\"), 7, 2, rounded=True, signed=Tru]  digits ints-1"
+ ],
+ "reference_bugs": [],
+ "tests_added": 0
+}

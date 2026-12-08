@@ -23,15 +23,18 @@ Rules:
 """
 
 RUNTIME = """- Use the helper module `cobol_rt` (already importable) for ALL of those behaviours:
-    from cobol_rt import D, store, move, accept, accept_str, display_num, edit, SizeError, comp3, field_num, SeqFile, StopRun, run_flow, wrap_binary, display_binary, comp_bytes
+    from cobol_rt import D, store, move, accept, accept_str, read_line, display_num, edit, SizeError, comp3, field_num, SeqFile, StopRun, run_flow, wrap_binary, display_binary, comp_bytes
     store(value, ints, decs, rounded=False, size_error=False, signed=False) -> Decimal as stored in PIC [S]9(ints)V9(decs)
         (truncates unless rounded=True; size_error=True raises SizeError and the target must stay unchanged;
          otherwise overflow silently keeps low-order digits; unsigned fields keep the absolute value)
     move(value, ints, decs, signed=False) -> Decimal: MOVE numeric TO numeric field (truncating; keeps a negative zero, unlike store())
     accept(line, ints, decs, signed=False) -> Decimal: ACCEPT of one stdin line into a numeric field
     accept_str(line, n) -> str: ACCEPT into PIC X(n)
+    read_line() -> str: next stdin line, '' at end of input. ALWAYS get ACCEPT input with read_line(), NEVER input()
+        (input() crashes when lines are missing; COBOL just leaves the field at zero/spaces). Example: WS.QTY = accept(read_line(), 4, 0)
     display_num(value, ints, decs, signed=False) -> str: DISPLAY of a numeric field
-    edit(value, pic) -> str: MOVE numeric to a numeric-edited field, e.g. edit(x, "-ZZ,ZZ9.99") (all signs, $, *, CR/DB supported)
+    edit(value, pic) -> str: MOVE numeric to a numeric-edited field, e.g. edit(x, "ZZ,ZZ9.99") (all signs, $, *, CR/DB supported).
+        Copy the picture EXACTLY from the PIC of the receiving field in the COBOL source: never add, remove or change a sign or symbol
     Binary fields (usage in the ANALYSIS): usage=comp (COMP, COMP-4, BINARY with a PIC) behaves like DISPLAY: use store()/move()/display_num().
         usage=comp-5 (COMP-5, BINARY-CHAR/SHORT/LONG/DOUBLE): the PIC is ignored; assign with wrap_binary(value, ints, decs, signed, nbytes) using bytes= from the ANALYSIS (two's
         complement wrap) and show with display_binary(value, ints, decs, signed, nbytes). comp_bytes(value, ints, decs, signed, native) gives stored bytes.
@@ -65,6 +68,11 @@ def fn_name(paragraph: str) -> str:
     return "p_" + re.sub(r"[^A-Za-z0-9]", "_", paragraph)
 
 
+
+NO_RUNTIME_IO = """
+- Read stdin with sys.stdin.readline() (it returns '' at end of input); NEVER input(): COBOL leaves an ACCEPT target at zero/spaces when no line is left.
+"""
+
 class CobolToPython(Adapter):
     name = "cobol->python"
     source_lang = "COBOL"
@@ -72,7 +80,7 @@ class CobolToPython(Adapter):
     variant: str | None = None  # full | no_runtime (ablation); defaults to PROMPT_VARIANT
 
     def system_prompt(self) -> str:
-        return CORE + (NO_RUNTIME if (self.variant or settings.prompt_variant) == "no_runtime" else RUNTIME)
+        return CORE + ((NO_RUNTIME + NO_RUNTIME_IO) if (self.variant or settings.prompt_variant) == "no_runtime" else RUNTIME)
 
     def analyze(self, source: str, copybooks: dict | None = None):
         return analyze_cobol(source, copybooks)

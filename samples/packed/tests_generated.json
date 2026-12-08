@@ -1,0 +1,90 @@
+[
+ {
+  "name": "gen_000",
+  "stdin": "\n"
+ },
+ {
+  "name": "gen_001",
+  "stdin": "1\n"
+ },
+ {
+  "name": "gen_002",
+  "stdin": "+5\n"
+ },
+ {
+  "name": "gen_003",
+  "stdin": "-1\n"
+ },
+ {
+  "name": "gen_004",
+  "stdin": "10\n"
+ },
+ {
+  "name": "gen_005",
+  "stdin": "0.5\n"
+ },
+ {
+  "name": "gen_006",
+  "stdin": " 42 \n"
+ },
+ {
+  "name": "gen_007",
+  "stdin": "0.01\n"
+ },
+ {
+  "name": "gen_008",
+  "stdin": "1\n99\n"
+ },
+ {
+  "name": "gen_009",
+  "stdin": "-0\n  \n"
+ },
+ {
+  "name": "gen_010",
+  "stdin": "0.995\n"
+ },
+ {
+  "name": "gen_011",
+  "stdin": "19.99\n"
+ },
+ {
+  "name": "gen_012",
+  "stdin": "7.125\n"
+ },
+ {
+  "name": "gen_013",
+  "stdin": "99999\n"
+ },
+ {
+  "name": "gen_014",
+  "stdin": "999\n10\n"
+ },
+ {
+  "name": "gen_015",
+  "stdin": "99999\n1\n"
+ },
+ {
+  "name": "gen_016",
+  "stdin": "-1\n99.99\n"
+ },
+ {
+  "name": "gen_017",
+  "stdin": "-99999\n100\n"
+ },
+ {
+  "name": "gen_018",
+  "stdin": "99999.99\n10\n"
+ },
+ {
+  "name": "gen_019",
+  "stdin": "-99999\n0.01\n\n"
+ },
+ {
+  "name": "gen_020",
+  "stdin": "-99999\n99.9999\n"
+ },
+ {
+  "name": "gen_021",
+  "stdin": "-99999\n0.995\n1.005\n"
+ }
+]
