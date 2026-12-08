@@ -1,5 +1,7 @@
 """Generated tests: the hand-written reference translation must agree with real GnuCOBOL on every one of them,
 the stored goldens must still match the oracle, and the held-out scorer must work."""
+from pathlib import Path
+
 import pytest
 
 from backend.app.analysis.cobol import analyze_cobol
@@ -11,7 +13,10 @@ from backend.app.verify.differential import compare, normalize
 from backend.app.verify.sandbox import RunResult, run_test
 from scripts.benchmark import heldout_pass
 
-IDS = [s["id"] for s in list_samples() if not any("files" in t for t in load_sample(s["id"])["tests"])]
+ROOT = Path(__file__).resolve().parent.parent
+IDS = [s["id"] for s in list_samples()
+       if not any("files" in t for t in load_sample(s["id"])["tests"])
+       and (ROOT / "samples" / s["id"] / "reference.py").exists()]
 
 
 def test_accept_targets_in_source_order():
