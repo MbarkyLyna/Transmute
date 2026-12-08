@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from backend.app.samples import load_sample  # noqa: E402
+from backend.app.samples import load_sample, with_generated  # noqa: E402
 from backend.app.verify.differential import compare  # noqa: E402
 from backend.app.verify.sandbox import RunResult, run_test  # noqa: E402
 
@@ -80,8 +80,10 @@ def killed(code, tests, golden) -> bool:
     return False
 
 
-def run(sid: str) -> dict:
+def run(sid: str, generated: bool = False) -> dict:
     s = load_sample(sid)
+    if generated:
+        s = with_generated(s)
     ref = (ROOT / "samples" / sid / "reference.py").read_text()
     for t in s["tests"]:
         r = compare(t, RunResult(s["golden"][t["name"]], "", 0), run_test(ref, t, 5))
@@ -99,14 +101,16 @@ def run(sid: str) -> dict:
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda m: killed(m[1], s["tests"], s["golden"]), ms))
     survivors = [m[0] for m, k in zip(ms, res) if not k]
-    return {"sample": sid, "tests": len(s["tests"]), "mutants": len(ms), "killed": len(ms) - len(survivors),
+    return {"sample": sid, "suite": "hand+generated" if generated else "hand-written", "tests": len(s["tests"]), "mutants": len(ms), "killed": len(ms) - len(survivors),
             "score": round((len(ms) - len(survivors)) / max(1, len(ms)), 3), "survivors": survivors}
 
 
 if __name__ == "__main__":
-    for sid in sys.argv[1:] or ["invoice"]:
-        r = run(sid)
-        (ROOT / "samples" / sid / "mutation.json").write_text(json.dumps(r, indent=1))
+    gen = "--generated" in sys.argv
+    for sid in [a for a in sys.argv[1:] if not a.startswith("--")] or ["invoice"]:
+        r = run(sid, gen)
+        name = "mutation_generated.json" if gen else "mutation.json"
+        (ROOT / "samples" / sid / name).write_text(json.dumps(r, indent=1))
         print(f"{sid}: {r['killed']}/{r['mutants']} mutants killed ({r['score']:.0%}) by {r['tests']} tests")
         for sv in r["survivors"]:
             print("   SURVIVED", sv)

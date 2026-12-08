@@ -1,0 +1,9 @@
+{
+ "sample": "packed",
+ "suite": "hand+generated",
+ "tests": 39,
+ "mutants": 18,
+ "killed": 18,
+ "score": 1.0,
+ "survivors": []
+}

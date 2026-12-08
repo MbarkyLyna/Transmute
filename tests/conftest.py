@@ -1,4 +1,6 @@
 import os
+
+os.environ["LLM_MODE"] = "mock"  # tests must never call a real model or read the API key from .env
 import sys
 from pathlib import Path
 

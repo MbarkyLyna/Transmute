@@ -14,6 +14,7 @@ def cobc_available() -> bool:
 
 class LiveReference:
     mode = "live"
+    run_timeout = 10
 
     def __init__(self, source: str, copybooks: dict | None = None):
         self.dir = tempfile.mkdtemp(prefix="transmute_cob_")
@@ -36,7 +37,7 @@ class LiveReference:
             write_files(wd, test.get("files"))
             try:
                 p = subprocess.run([str(self.exe)], input=test["stdin"], capture_output=True, text=True,
-                                   timeout=10, cwd=wd)
+                                   timeout=self.run_timeout, cwd=wd)
             except subprocess.TimeoutExpired:
                 return RunResult("", "reference timed out", -1, True)
             return RunResult(p.stdout + collect_outputs(wd, test.get("outputs")), p.stderr, p.returncode)

@@ -1,0 +1,24 @@
+{
+ "sample": "tablestats",
+ "fuzz_inputs": 120,
+ "diverged": [],
+ "likely_equivalent": [
+  "L7 [w = {\"ITEM\": [D(\"0\")] * 10}]  constant 0 + 1",
+  "L7 [w = {\"ITEM\": [D(\"0\")] * 10}]  literal 10 + 1",
+  "L12 [if w[\"N\"] > 10:]  > -> >=",
+  "L23 [w[\"SUM\"] = store(w[\"SUM\"] + w[\"ITEM\"][i], 7, 2)]  digits ints-1",
+  "L23 [w[\"SUM\"] = store(w[\"SUM\"] + w[\"ITEM\"][i], 7, 2)]  digits decs+1",
+  "L23 [w[\"SUM\"] = store(w[\"SUM\"] + w[\"ITEM\"][i], 7, 2)]  store() bypassed (no truncation/rounding)",
+  "L24 [if w[\"ITEM\"][i] > w[\"MAX\"]:]  > -> >=",
+  "L26 [w[\"AVG\"] = store(w[\"SUM\"] / n, 7, 2, rounded=True)]  digits ints-1",
+  "L27 [w[\"AVGT\"] = store(w[\"SUM\"] / n, 7, 2)]  digits ints-1",
+  "L27 [w[\"AVGT\"] = store(w[\"SUM\"] / n, 7, 2)]  digits decs+1",
+  "L27 [w[\"AVGT\"] = store(w[\"SUM\"] / n, 7, 2)]  store() bypassed (no truncation/rounding)",
+  "L28 [w[\"QUOT\"] = store(w[\"SUM\"] / n, 7, 0)]  digits ints-1",
+  "L29 [w[\"REM\"] = store(w[\"SUM\"] - w[\"QUOT\"] * n, 2, 2)]  digits ints-1",
+  "L29 [w[\"REM\"] = store(w[\"SUM\"] - w[\"QUOT\"] * n, 2, 2)]  digits decs+1",
+  "L29 [w[\"REM\"] = store(w[\"SUM\"] - w[\"QUOT\"] * n, 2, 2)]  store() bypassed (no truncation/rounding)"
+ ],
+ "reference_bugs": [],
+ "tests_added": 0
+}

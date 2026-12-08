@@ -1,0 +1,13 @@
+{
+ "sample": "interest",
+ "suite": "hand+generated",
+ "tests": 31,
+ "mutants": 28,
+ "killed": 25,
+ "score": 0.893,
+ "survivors": [
+  "L22 [w[\"YEAR\"] = store(w[\"YEAR\"] + 1, 2, 0)]  digits decs+1",
+  "L22 [w[\"YEAR\"] = store(w[\"YEAR\"] + 1, 2, 0)]  store() bypassed (no truncation/rounding)",
+  "L25 [w[\"BAL\"] = store(w[\"BAL\"] + w[\"INT\"], 6, 2, size_error=True)]  digits decs+1"
+ ]
+}

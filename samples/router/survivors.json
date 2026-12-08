@@ -1,0 +1,12 @@
+{
+ "sample": "router",
+ "fuzz_inputs": 60,
+ "diverged": [],
+ "likely_equivalent": [
+  "L15 [w[\"COUNT\"] = store(w[\"COUNT\"] + 1, 2, 0)]  digits decs+1",
+  "L29 [w[\"TOTAL\"] = store(w[\"TOTAL\"] + w[\"AMT\"], 5, 2, size_error=True, signe]  digits decs+1",
+  "L38 [w[\"TOTAL\"] = store(w[\"TOTAL\"] - w[\"AMT\"], 5, 2, size_error=True, signe]  digits decs+1"
+ ],
+ "reference_bugs": [],
+ "tests_added": 0
+}

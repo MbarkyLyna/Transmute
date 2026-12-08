@@ -66,10 +66,12 @@ def migrate(adapter: Adapter, source: str, tests: list[dict], golden: dict | Non
         "wall_s": round(time.time() - t_start, 2),
         "modules": [{"name": analysis.program_id, "converged": passed_all, "iterations": len(attempts), "cost_eur": round(cost, 6)}],
         "conversion_rate": 1.0 if passed_all else 0.0,
+        "best_pass_rate": max((a["pass_rate"] for a in attempts), default=0.0),
         "caveat": "Equivalence is established on the test inputs only, not proven."}}
 
 
 def _cost(pt: int, ct: int) -> float:
+    """EUR from MEASURED token counts (provider usage fields) times the configured price. Zero for free/local models."""
     return pt / 1e6 * settings.price_in + ct / 1e6 * settings.price_out
 
 
@@ -145,7 +147,8 @@ def migrate_modular(adapter, source, tests, golden, llm, max_attempts, copybooks
             repair["calls"] += 1
             repair["prompt_tokens"] += res.prompt_tokens
             repair["completion_tokens"] += res.completion_tokens
-            attempts[-1]["latency_s"] = round(res.latency, 2)
+            attempts[-1].update(latency_s=round(res.latency, 2), prompt_tokens=res.prompt_tokens,
+                                completion_tokens=res.completion_tokens)
             funcs.update(adapter.extract_functions(res.text))
     finally:
         ref.close()
@@ -159,5 +162,9 @@ def migrate_modular(adapter, source, tests, golden, llm, max_attempts, copybooks
         "translation_order": [u["paragraphs"] for u in units],
         "prompt_tokens": pt, "completion_tokens": ct, "cost_eur": round(_cost(pt, ct), 6),
         "wall_s": round(time.time() - t_start, 2),
-        "conversion_rate": round(sum(m["translated"] for m in modules) / max(1, len(modules)), 3) if not passed_all else 1.0,
+        # verified = the assembled program matched COBOL on every test. translated = units the model returned parsable code for.
+        "conversion_rate": 1.0 if passed_all else 0.0,
+        "units_translated_rate": round(sum(m["translated"] for m in modules) / max(1, len(modules)), 3),
+        "units_total": len(modules),
+        "best_pass_rate": max((a["pass_rate"] for a in attempts), default=0.0),
         "caveat": "Equivalence is established on the test inputs only, not proven."}}
